@@ -1,3 +1,46 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>ScamShield | LKNZMZD</title><link rel="stylesheet" href="style.css"><script defer src="analyzer.js"></script><script defer src="app.js"></script></head>
-<body><main><header><p class="eyebrow">LKNZMZD / SECURITY LAB · v0.1.0</p><h1>ScamShield</h1><p>Think before you click, pay, or share.</p></header><section><h2>Review a suspicious message</h2><p>Paste text from an email, SMS, ad, or link. Do not enter real passwords, codes or payment details.</p><label for="message">Message or URL</label><textarea id="message" maxlength="20000" rows="8" autocomplete="off" spellcheck="false" placeholder="Paste suspicious content here"></textarea><div class="actions"><button id="analyze" type="button">Review warning signs</button><button id="clear" type="button" class="secondary">Clear</button></div><p class="muted">Local analysis · No submitted-link visits · No input storage</p></section><section id="result" hidden aria-live="polite"><h2 id="status"></h2><p id="summary"></p><h3>Detected signals</h3><ul id="findings"></ul><h3>What to do next</h3><ul id="steps"></ul></section><footer>Experimental English-language rules. Results may miss scams or flag legitimate content. No safety guarantee.</footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ScamShield | LKNZMZD</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="analyzer.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">LKNZMZD · SCAMSHIELD v0.2.0</p>
+      <h1>Think before you click.</h1>
+      <p>Review suspicious messages for warning signs without sending your message to a server.</p>
+    </header>
+    <section aria-labelledby="review-title">
+      <h2 id="review-title">Review a message or link</h2>
+      <p id="privacy-note">Paste text from an unexpected email, SMS, offer or website. Remove actual passwords, verification codes and payment details first.</p>
+      <label for="message">Message or URL</label>
+      <textarea id="message" rows="8" autocomplete="off" spellcheck="false" aria-describedby="privacy-note count" placeholder="Paste suspicious content here"></textarea>
+      <p class="muted" id="count">0 / 20,000 characters</p>
+      <div class="actions">
+        <button id="analyze" type="button">Review warning signs</button>
+        <button id="clear" type="button" class="secondary">Clear</button>
+      </div>
+      <p class="muted">Analysis runs on this device. Submitted links are never visited.</p>
+    </section>
+    <section id="result" hidden aria-labelledby="status" aria-live="polite">
+      <p id="severity-label" class="severity"></p>
+      <h2 id="status" tabindex="-1"></h2>
+      <p id="summary"></p>
+      <div id="findings-section">
+        <h3>Detected signals</h3>
+        <ul id="findings" class="findings"></ul>
+      </div>
+      <h3>What to do next</h3>
+      <ul id="steps"></ul>
+    </section>
+    <footer>Experimental English-language rule-based review. No sender authentication, live reputation lookup or guarantee of legitimacy. The browser or extensions may retain data independently of this app.</footer>
+  </main>
+</body>
+</html>
