@@ -5,12 +5,25 @@ const http=require("node:http");
 const fs=require("node:fs");
 const path=require("node:path");
 const {chromium}=require("playwright");
-const root=path.resolve(__dirname,"..");
+const prepare=require("../scripts/prepare.cjs");
+const root=prepare();
+assert.deepEqual(fs.readdirSync(root).sort(), ["404.html","_headers","analyzer.js","app.js","index.html","style.css"]);
+// Apply the same global header rule as Pages while testing the built assets.
+const [pattern,...rules]=fs.readFileSync(path.join(root,"_headers"),"utf8").trim().split(/\r?\n/);
+assert.equal(pattern,"/*");
+const headers=Object.fromEntries(rules.map(line=>{
+  const colon=line.indexOf(":");
+  assert.ok(colon>0);
+  return [line.slice(0,colon).trim(), line.slice(colon+1).trim()];
+}));
+assert.match(headers["Content-Security-Policy"],/frame-ancestors 'none'/);
+assert.match(headers["Content-Security-Policy"],/connect-src 'none'/);
+assert.equal(headers["Referrer-Policy"],"no-referrer");
 const assets={"/":["index.html","text/html"],"/style.css":["style.css","text/css"],"/analyzer.js":["analyzer.js","text/javascript"],"/app.js":["app.js","text/javascript"]};
 const server=http.createServer((req,res)=>{
   const asset=assets[req.url];
   if(!asset){res.writeHead(404);res.end();return;}
-  res.writeHead(200,{"Content-Type":asset[1]+"; charset=utf-8","Cache-Control":"no-store"});
+  res.writeHead(200,{...headers,"Content-Type":asset[1]+"; charset=utf-8"});
   res.end(fs.readFileSync(path.join(root,asset[0])));
 });
 (async()=>{
@@ -29,6 +42,8 @@ const server=http.createServer((req,res)=>{
     const page=await context.newPage();
     page.on("pageerror",error=>errors.push(String(error)));
     await page.goto(origin);
+    const requests=[];
+    page.on("request",request=>requests.push(request.url()));
     const input=page.locator("#message"), result=page.locator("#result"), button=page.locator("#analyze");
     assert.equal(await result.isVisible(),false);checks++;
     await button.click();assert.equal(await result.getAttribute("data-status"),"insufficient");checks++;
@@ -58,6 +73,7 @@ const server=http.createServer((req,res)=>{
     await input.fill("Job offer: registration fee applies.");await button.click();
     assert.equal(await result.getAttribute("data-status"),"elevated");checks++;
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks++;
+    assert.deepEqual(requests,[]);checks++;
     assert.deepEqual(external,[]);checks++;
     assert.deepEqual(errors,[]);checks++;
     await context.close();

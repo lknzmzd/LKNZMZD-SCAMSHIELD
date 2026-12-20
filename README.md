@@ -16,6 +16,17 @@ Open `index.html` in a modern browser, or serve the folder with
 `python -m http.server 8000` and open http://localhost:8000. No API keys, build step
 or runtime packages are required.
 
+### Cloudflare Pages
+
+Connect the repository root on branch `main` with framework preset **None** and
+build command `npm run prepare`. The output directory is `dist`, configured by
+`wrangler.toml`. Leave the dashboard output field blank or use `dist`.
+
+The build copies only the app, a 404 page and the Pages response headers.
+It uses Node's built-in modules and can run repeatedly. Open `index.html`
+directly for local use, or run `python -m http.server 8000 --directory dist`
+after preparing the site. No API credentials or server functions are required.
+
 ### What's new
 
 - 22 message rules plus syntactic URL inspection (no DNS or remote requests).
@@ -73,4 +84,4 @@ bank via a trusted channel.
 - v0.5.0: Local OCR and QR extraction without opening links.
 - Future: Independent evaluation, security review, accessibility and deployment.
 
-No deployment or production security claim is made.
+The hosted app remains an experimental prototype. Deployment does not establish detection accuracy.

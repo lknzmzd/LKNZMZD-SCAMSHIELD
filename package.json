@@ -1,0 +1,10 @@
+{
+  "name": "lknzmzd-scamshield",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "prepare": "node scripts/prepare.cjs",
+    "test": "node tests/analyzer.test.cjs && node tests/evaluate.cjs && node tests/ui.test.cjs",
+    "test:browser": "node tests/browser.test.cjs"
+  }
+}
