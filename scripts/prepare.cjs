@@ -4,7 +4,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
-const files = ["index.html", "style.css", "analyzer.js", "app.js", "404.html", "_headers"];
+const files = ["index.html", "robots.txt", "sitemap.xml", "style.css", "analyzer.js", "app.js", "404.html", "_headers"];
 
 function prepare() {
   // npm can run prepare during installation and again as the Pages build command.
