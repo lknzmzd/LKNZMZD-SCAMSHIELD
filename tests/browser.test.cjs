@@ -7,7 +7,9 @@ const path=require("node:path");
 const {chromium}=require("playwright");
 const prepare=require("../scripts/prepare.cjs");
 const root=prepare();
-assert.deepEqual(fs.readdirSync(root).sort(), ["404.html","_headers","analyzer.js","app.js","index.html","style.css"]);
+assert.deepEqual(fs.readdirSync(root).sort(), ["404.html","_headers","analyzer.js","app.js","index.html","robots.txt","sitemap.xml","style.css"]);
+assert(fs.readFileSync(require("node:path").join(root,"robots.txt"),"utf8").includes("Sitemap: https://scamshield.lknzmzd.com/sitemap.xml"));
+assert(fs.readFileSync(require("node:path").join(root,"sitemap.xml"),"utf8").includes("<loc>https://scamshield.lknzmzd.com/</loc>"));
 // Apply the same global header rule as Pages while testing the built assets.
 const [pattern,...rules]=fs.readFileSync(path.join(root,"_headers"),"utf8").trim().split(/\r?\n/);
 assert.equal(pattern,"/*");
